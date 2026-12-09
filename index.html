@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTFS Pilot — 支持</title>
+<meta name="description" content="NTFS Pilot 是一款 macOS 菜单栏工具，让 Mac 直接读写 NTFS 磁盘。不装内核扩展、不关闭 SIP。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">N</span>
+      <span>NTFS Pilot</span>
+    </div>
+    <p class="tagline">让 Mac 直接读写 NTFS 磁盘。不装内核扩展，不关闭系统安全设置。</p>
+    <nav class="site">
+      <a href="index.html" aria-current="page">支持</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="#en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>支持</h1>
+  <p class="lede">
+    NTFS Pilot 常驻菜单栏，通过 macOS 自带的文件系统扩展机制提供 NTFS 读写能力。
+    它没有主窗口——所有操作都在菜单栏图标的下拉菜单里。
+  </p>
+
+  <h2>系统要求</h2>
+  <table>
+    <tr><th>macOS</th><td>26.0 或更高版本</td></tr>
+    <tr><th>芯片</th><td>Apple 芯片（M 系列）</td></tr>
+    <tr><th>磁盘格式</th><td>NTFS</td></tr>
+    <tr><th>额外权限</th><td>不需要关闭 SIP，不需要安装内核扩展，不需要重装系统</td></tr>
+  </table>
+
+  <h2>开始使用</h2>
+  <ol class="steps">
+    <li>
+      <strong>打开 App，跟着欢迎向导走完三步。</strong><br>
+      App 没有窗口，图标位于菜单栏右侧。
+    </li>
+    <li>
+      <strong>启用文件系统模块。</strong><br>
+      向导第二步会把你带到正确的位置。手动路径是：<br>
+      <span class="path">系统设置 → 通用 → 登录项与扩展 → 扩展 → 文件系统扩展</span><br>
+      在列表里打开 <strong>NTFS Pilot</strong> 的开关。
+      <p class="muted" style="margin-top:8px">
+        这一步只能由你手动完成——macOS 没有为它提供任何可编程接口，
+        这也是为什么 App 会把你引导到那里，而不是自己打开。
+      </p>
+    </li>
+    <li>
+      <strong>插入 NTFS 磁盘。</strong><br>
+      如果磁盘已经插着，先推出再重新插入，让系统用新模块挂载它。
+    </li>
+    <li>
+      <strong>在访达里读写。</strong><br>
+      此时它会像任何普通磁盘一样出现。菜单栏菜单里该磁盘会显示
+      <strong>读写</strong>而不是<strong>只读</strong>。
+    </li>
+  </ol>
+
+  <div class="card">
+    <p style="margin:0"><strong>怎么看现在是什么状态？</strong></p>
+    <p style="margin:8px 0 0">
+      点菜单栏里的 NTFS Pilot 图标。菜单顶部会显示模块是否已启用，
+      下面列出当前挂载的所有 NTFS 卷，每个卷后面标着「只读」或「读写」。
+    </p>
+  </div>
+
+  <h2>常见问题</h2>
+
+  <details class="faq">
+    <summary>盘插上了，但还是只能读，怎么办？</summary>
+    <div class="answer">
+      <p>九成是文件系统模块没启用。检查菜单栏菜单顶部的那一行：</p>
+      <ul>
+        <li>显示「文件系统模块未启用」→ 点菜单里的<strong>「打开文件系统扩展设置…」</strong>，把开关打开。</li>
+        <li>显示「文件系统模块已启用」但卷仍然只读 → 把这个磁盘<strong>推出后重新插入</strong>。已经挂载的卷不会自动切换到新模块。</li>
+      </ul>
+      <p>macOS 自带的 NTFS 支持是只读的，我们的模块接管之后才能写。所以「模块装好」和「卷被我们挂载」是两件不同的事。</p>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>系统设置里找不到 NTFS Pilot 的开关</summary>
+    <div class="answer">
+      <p>按顺序试：</p>
+      <ol>
+        <li>确认打开的是 <span class="path">系统设置 → 通用 → 登录项与扩展</span>，然后滚到最下面点<strong>扩展</strong>，再展开<strong>文件系统扩展</strong>。这个开关不在「登录项」里。</li>
+        <li>确认 App 装在 <code>/Applications</code> 里，而不是从下载目录或磁盘映像里直接运行。扩展必须和 App 一起安装。</li>
+        <li>重启一次。系统在扩展列表发生变动后偶尔需要重启才刷新缓存。</li>
+      </ol>
+      <p>如果仍然没有，请通过下面的邮箱联系我们，并说明 macOS 版本和芯片型号。</p>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>会不会把我的磁盘写坏？</summary>
+    <div class="answer">
+      <p>写盘本身有风险，任何 NTFS 写入工具都一样，所以请先说最重要的一条：</p>
+      <p><strong>首次使用前请备份重要数据。</strong></p>
+      <p>在此之上，App 做了这几件事降低风险：</p>
+      <ul>
+        <li><strong>脏卷拒绝挂载。</strong>如果磁盘没有正常弹出（断电、拔线、Windows 强制关机），NTFS 的事务日志里还会留着未提交的改动，元数据处于中间状态。这种情况下 App 不会去写它，而是拒绝挂载并报错，避免在已经不一致的结构上继续写。</li>
+        <li><strong>先重放日志再操作。</strong>正常关闭的卷，引擎会先把 <code>$LogFile</code> 里的事务重放完，让磁盘结构回到一致状态，再开始读写。</li>
+        <li><strong>不缓存写入。</strong>每次写入直接落到设备上，不经过额外的一层页缓存。这样即使中途断电，也不会出现「系统认为写完了、磁盘上其实没有」的情况。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>需要关闭 SIP 或安装内核扩展吗？</summary>
+    <div class="answer">
+      <p>都不需要。</p>
+      <p>App 用的是 Apple 官方推荐的文件系统扩展机制（FSKit）。它是一个普通的用户态 App Extension，运行在沙盒里，通过系统提供的接口访问指定磁盘的块设备。整个方案里没有内核代码，不加载任何 kext，也不需要降低系统安全等级。</p>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>支持 Intel 的 Mac 吗？</summary>
+    <div class="answer">
+      <p>当前版本（1.0）只支持 Apple 芯片。</p>
+      <p>这是刻意的范围决定：Intel 相关的测试矩阵成本很高，我们希望把每个发布版本都真正验证到，而不是发一个「大概率能跑」的版本。如果你的 Mac 是 Intel 芯片，请不要购买。</p>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>支持 FAT32、exFAT、APFS 吗？</summary>
+    <div class="answer">
+      <p>不支持，也不需要——macOS 本身就完全支持这几种格式的读写，用不到第三方工具。</p>
+      <p>NTFS Pilot 只解决一件事：NTFS 的写入。Windows 格式化的移动硬盘、U 盘、双系统 Boot Camp 分区通常都是 NTFS。</p>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>中文文件名会乱码吗？</summary>
+    <div class="answer">
+      <p>不会。NTFS 内部用 UTF-16 存储文件名，App 在读写两侧都按 Unicode 处理，中日韩文、emoji、组合字符都能正常往返。</p>
+      <p>如果你看到某个文件名显示异常，请告诉我们那个磁盘是用什么工具格式化的。</p>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>怎么退出 App？</summary>
+    <div class="answer">
+      <p>点菜单栏图标，选<strong>「退出 NTFS Pilot」</strong>，或按 <kbd>⌘Q</kbd>。</p>
+      <p>App 没有 Dock 图标，所以不会出现在程序坞或 <kbd>⌘Tab</kbd> 里。想重新打开，从「应用程序」文件夹启动即可。</p>
+      <p>注意：退出 App 本身不会卸载已经挂载的磁盘，但下次插入时需要 App 在运行才能用读写方式挂载。</p>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>怎么申请退款？</summary>
+    <div class="answer">
+      <p>购买通过 App Store 完成，退款也由 Apple 处理，我们无法代为操作。</p>
+      <p>请访问 <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>，用购买时的 Apple ID 登录后提交申请。</p>
+    </div>
+  </details>
+
+  <h2>联系我们</h2>
+  <p>
+    遇到上面没写到的问题，或者想报告一个 bug，请发邮件到
+    <a href="mailto:1905129651@qq.com">1905129651@qq.com</a>。
+  </p>
+  <p class="muted">
+    如果方便，请在邮件里附上：macOS 版本、Mac 型号、磁盘是怎么格式化的、
+    以及菜单里显示的状态。这些信息能省掉一半的来回。
+  </p>
+
+  <hr class="rule">
+
+  <div class="lang-divider" id="en"><span>English</span></div>
+
+  <section lang="en">
+    <h1 style="font-size:28px">Support</h1>
+    <p class="lede">
+      NTFS Pilot runs in your menu bar and adds NTFS write support through macOS's
+      built-in file system extension mechanism. It has no main window — everything
+      lives in the menu bar menu.
+    </p>
+
+    <h2>Requirements</h2>
+    <table>
+      <tr><th>macOS</th><td>26.0 or later</td></tr>
+      <tr><th>Chip</th><td>Apple silicon (M-series)</td></tr>
+      <tr><th>File system</th><td>NTFS</td></tr>
+      <tr><th>Extra setup</th><td>No SIP changes, no kernel extensions, no reinstalls</td></tr>
+    </table>
+
+    <h2>Getting started</h2>
+    <ol class="steps">
+      <li>
+        <strong>Open the app and follow the three-step welcome.</strong><br>
+        There is no window; the icon sits on the right side of the menu bar.
+      </li>
+      <li>
+        <strong>Enable the file system module.</strong><br>
+        Step two takes you to the right place. Manually:<br>
+        <span class="path">System Settings → General → Login Items &amp; Extensions → Extensions → File System Extensions</span><br>
+        Turn on the switch for <strong>NTFS Pilot</strong>.
+        <p class="muted" style="margin-top:8px">
+          This step can only be done by hand — macOS exposes no programmable
+          interface for it, which is why the app navigates you there instead of
+          flipping it for you.
+        </p>
+      </li>
+      <li>
+        <strong>Plug in an NTFS disk.</strong><br>
+        If it is already plugged in, eject and reconnect it so the system mounts
+        it with the new module.
+      </li>
+      <li>
+        <strong>Read and write it in Finder.</strong><br>
+        It shows up like any other disk. In the menu bar menu the volume will read
+        <strong>Read &amp; Write</strong> instead of <strong>Read only</strong>.
+      </li>
+    </ol>
+
+    <h2>FAQ</h2>
+
+    <details class="faq">
+      <summary>The disk is still read-only. What now?</summary>
+      <div class="answer">
+        <p>Almost always the module is not enabled. Check the top line of the menu bar menu:</p>
+        <ul>
+          <li><em>Module not enabled</em> → click <strong>“Open File System Extension Settings…”</strong> in the menu and turn the switch on.</li>
+          <li><em>Module enabled</em> but the volume is still read-only → <strong>eject and reconnect the disk</strong>. Already-mounted volumes are not migrated to the new module automatically.</li>
+        </ul>
+        <p>macOS's built-in NTFS support is read-only; write access only exists once our module takes over. “Module installed” and “volume mounted by our module” are two separate things.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>I can't find the NTFS Pilot switch in System Settings</summary>
+      <div class="answer">
+        <ol>
+          <li>Make sure you are in <span class="path">System Settings → General → Login Items &amp; Extensions</span>, then scroll down, click <strong>Extensions</strong>, and expand <strong>File System Extensions</strong>. It is not under “Login Items”.</li>
+          <li>Make sure the app is installed in <code>/Applications</code>, not running from Downloads or a disk image. The extension must be installed together with the app.</li>
+          <li>Restart once. macOS occasionally caches the extension list and needs a reboot to refresh it.</li>
+        </ol>
+        <p>If it still is not there, email us with your macOS version and chip model.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Can it corrupt my disk?</summary>
+      <div class="answer">
+        <p>Writing to NTFS carries risk with any tool, so the most important point first:</p>
+        <p><strong>Back up important data before first use.</strong></p>
+        <p>Beyond that, the app does the following to reduce risk:</p>
+        <ul>
+          <li><strong>Dirty volumes are refused.</strong> If a disk was not ejected properly (power loss, pulled cable, forced Windows shutdown), its NTFS transaction log still holds uncommitted changes and the metadata is mid-transition. The app will not write to it — it refuses to mount and reports an error rather than continuing on an already-inconsistent structure.</li>
+          <li><strong>Log replay first.</strong> For cleanly-closed volumes the engine replays any pending <code>$LogFile</code> transactions to bring the structure back to a consistent state before reading or writing.</li>
+          <li><strong>No write caching.</strong> Every write goes straight to the device rather than sitting in an extra software cache, so a sudden power loss cannot produce a “system thought it wrote, disk never got it” gap.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Do I need to disable SIP or install a kernel extension?</summary>
+      <div class="answer">
+        <p>Neither.</p>
+        <p>The app uses FSKit, Apple's supported file system extension mechanism. It is an ordinary user-space app extension running in a sandbox, reaching the specified disk's block device through system-provided interfaces. There is no kernel code in the design, no kext is loaded, and no security level has to be lowered.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Does it support Intel Macs?</summary>
+      <div class="answer">
+        <p>Version 1.0 supports Apple silicon only.</p>
+        <p>This is a deliberate scope decision: Intel testing is expensive, and we would rather verify every shipped version properly than ship a “probably works” one. If your Mac is Intel, please don't buy it.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Does it support FAT32, exFAT, APFS?</summary>
+      <div class="answer">
+        <p>No, and you don't need it — macOS already reads and writes all of those natively.</p>
+        <p>NTFS Pilot solves exactly one problem: writing to NTFS. That covers Windows-formatted external drives, USB sticks, and Boot Camp partitions.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Will non-ASCII filenames break?</summary>
+      <div class="answer">
+        <p>No. NTFS stores filenames as UTF-16 internally, and the app treats names as Unicode on both sides — CJK, emoji, and combining characters round-trip correctly.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>How do I quit the app?</summary>
+      <div class="answer">
+        <p>Click the menu bar icon and choose <strong>“Quit NTFS Pilot”</strong>, or press <kbd>⌘Q</kbd>.</p>
+        <p>The app has no Dock icon, so it never appears in the Dock or in <kbd>⌘Tab</kbd>. Relaunch it from your Applications folder.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>How do I get a refund?</summary>
+      <div class="answer">
+        <p>Purchases go through the App Store, so refunds are handled by Apple and we cannot process them.</p>
+        <p>Visit <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a> and sign in with the Apple ID used for the purchase.</p>
+      </div>
+    </details>
+
+    <h2>Contact</h2>
+    <p>
+      Something not covered here, or a bug report?
+      Email <a href="mailto:1905129651@qq.com">1905129651@qq.com</a>.
+    </p>
+  </section>
+
+  <footer class="site">
+    <p>
+      NTFS Pilot ·
+      <a href="index.html">支持 / Support</a> ·
+      <a href="privacy.html">隐私政策 / Privacy</a>
+    </p>
+    <p class="muted">文件系统引擎基于 <a href="https://github.com/ntfs-rs/rust-fs-ntfs" rel="noopener">rust-fs-ntfs</a>（Apache-2.0 / MIT）。</p>
+  </footer>
+
+</main>
+
+</body>
+</html>
