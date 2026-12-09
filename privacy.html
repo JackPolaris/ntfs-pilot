@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTFS Pilot — 隐私政策</title>
+<meta name="description" content="NTFS Pilot 不收集任何个人数据，不具备网络访问权限。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">N</span>
+      <span>NTFS Pilot</span>
+    </div>
+    <p class="tagline">让 Mac 直接读写 NTFS 磁盘。不装内核扩展，不关闭系统安全设置。</p>
+    <nav class="site">
+      <a href="index.html">支持</a>
+      <a href="privacy.html" aria-current="page">隐私政策</a>
+      <a href="#en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>隐私政策</h1>
+  <p class="muted">最后更新：2026 年 12 月 9 日 · 适用于 NTFS Pilot 1.0 及以后版本</p>
+
+  <div class="card">
+    <p style="margin:0">
+      <strong>一句话：NTFS Pilot 不收集任何数据。</strong>
+      它没有账号体系，没有分析统计，没有广告，也不具备访问网络的技术条件。
+      所有处理都在你的 Mac 本地完成。
+    </p>
+  </div>
+
+  <h2>我们不收集什么</h2>
+  <p>明确列出，因为这些正是同类工具常常收集的东西：</p>
+  <ul>
+    <li>不收集个人身份信息（姓名、邮箱、电话号码、地址）</li>
+    <li>不收集设备标识符（IDFA、广告标识、硬件序列号）</li>
+    <li>不收集使用行为、崩溃日志或诊断数据</li>
+    <li>不收集磁盘内容、文件名、目录结构或任何文件元数据</li>
+    <li>不设置 Cookie，不使用任何追踪像素</li>
+    <li>不包含任何第三方 SDK（没有分析 SDK、没有广告 SDK、没有崩溃上报 SDK）</li>
+  </ul>
+
+  <h2>我们如何处理你的数据</h2>
+  <p>先说清楚这个 App 的形态，因为它决定了数据边界：</p>
+  <p>
+    NTFS Pilot 由两部分组成。一个<strong>菜单栏 App</strong>负责界面与状态显示；
+    一个<strong>文件系统扩展</strong>负责真正的磁盘读写。两者通过系统的文件系统
+    扩展框架协作，App 本身<strong>不在文件的读写路径上</strong>。
+  </p>
+
+  <h3>App 读取了什么</h3>
+  <p>只有两类信息，且都只在本机内存中使用：</p>
+  <table>
+    <tr>
+      <th>信息</th>
+      <th>用途</th>
+      <th>去向</th>
+    </tr>
+    <tr>
+      <td>文件系统扩展是否已启用</td>
+      <td>在菜单里显示「已启用 / 未启用」</td>
+      <td>不离开本机</td>
+    </tr>
+    <tr>
+      <td>当前挂载卷的名称、路径、是否只读</td>
+      <td>在菜单里列出可操作的 NTFS 卷</td>
+      <td>不离开本机</td>
+    </tr>
+  </table>
+  <p>
+    App 不会读取卷里的任何文件内容。你在访达里看到的目录和文件，
+    是由系统把文件系统扩展的输出直接呈现给访达的，不经过 App。
+  </p>
+
+  <h3>App 在本地存了什么</h3>
+  <p>一个布尔值：欢迎向导是否已经走完。键名是 <code>com.ntfspilot.onboarding.completed</code>。</p>
+  <p>
+    除此之外没有任何持久化数据——不写数据库、不写日志文件、不写缓存目录。
+    这个值保存在 App 的沙盒容器里，卸载 App 时随容器一起被系统删除。
+  </p>
+
+  <h2>关于网络访问</h2>
+  <p>
+    这是可以验证的技术事实，而不是一句承诺：
+    App 以沙盒方式运行（<code>com.apple.security.app-sandbox</code>），
+    而它<strong>没有申请网络客户端权限</strong>（<code>com.apple.security.network.client</code>）。
+    在 macOS 的沙盒模型下，没有这项权限的进程无法建立网络连接——
+    相关的系统调用会被直接拒绝。
+  </p>
+  <p>
+    所以「我们不联网」不是自律，而是架构上做不到。
+    你可以用系统自带的「活动监视器」或任何网络监控工具自行核实。
+  </p>
+
+  <h2>第三方</h2>
+  <p>
+    App 内不集成任何第三方服务。文件系统引擎
+    <a href="https://github.com/ntfs-rs/rust-fs-ntfs" rel="noopener">rust-fs-ntfs</a>
+    是以静态库形式编译进扩展的本地代码（Apache-2.0 / MIT 许可），
+    它不联网、不上报、不包含任何遥测。
+  </p>
+  <p>购买与退款由 Apple 的 App Store 处理，适用 Apple 自己的隐私政策。</p>
+
+  <h2>儿童</h2>
+  <p>
+    本 App 不面向儿童，也不收集任何年龄或个人信息——
+    连成人的信息也不收集，所以不存在这个问题。
+  </p>
+
+  <h2>你的权利</h2>
+  <p>
+    GDPR、CCPA 等法规赋予你访问、更正、删除、限制处理和可携带个人数据的权利。
+    由于本 App 不收集任何个人数据，这些权利<strong>没有可行使的对象</strong>——
+    不是我们拒绝，而是我们手上没有你的数据。
+  </p>
+  <p>
+    如果你希望删除 App 留下的那一个布尔值，退出 App 后在访达中删除
+    <code>~/Library/Containers/com.ntfspilot.app</code>，或者直接卸载 App。
+  </p>
+
+  <h2>本网站</h2>
+  <p>
+    这个页面由 GitHub Pages 托管。我们不在页面上放置任何统计脚本、字体 CDN
+    或第三方资源（页面的样式表是本地文件，没有任何外部请求）。
+    但作为托管方，GitHub 可能会按其政策记录访问日志，
+    这部分不属于我们的处理范围。
+  </p>
+
+  <h2>政策变更</h2>
+  <p>
+    如果将来引入需要收集数据的功能，本页面会在该版本发布前更新，
+    并在页首标明更新日期。一个诚实的前提是：
+    届时我们就必须为 App 申请网络权限，
+    而那会是一次能被用户直接看见的变更。
+  </p>
+
+  <h2>联系我们</h2>
+  <p>
+    对隐私有疑问，或者发现了本页面与实际行为不一致的地方，请发邮件到
+    <a href="mailto:1905129651@qq.com">1905129651@qq.com</a>。
+  </p>
+  <p class="muted">
+    如果本页面与 App 的实际行为不一致，以实际行为为准，并且那是我们的 bug——
+    请告诉我们，我们会改，而不是改这份文档。
+  </p>
+
+  <hr class="rule">
+
+  <div class="lang-divider" id="en"><span>English</span></div>
+
+  <section lang="en">
+    <h1 style="font-size:28px">Privacy Policy</h1>
+    <p class="muted">Last updated: December 9, 2026 · Applies to NTFS Pilot 1.0 and later</p>
+
+    <div class="card">
+      <p style="margin:0">
+        <strong>In one sentence: NTFS Pilot collects no data.</strong>
+        There is no account system, no analytics, no advertising, and no technical
+        capability to reach the network. All processing happens locally on your Mac.
+      </p>
+    </div>
+
+    <h2>What we do not collect</h2>
+    <p>Stated explicitly, because these are exactly what similar tools often collect:</p>
+    <ul>
+      <li>No personal identifiers (name, email, phone number, address)</li>
+      <li>No device identifiers (IDFA, advertising identifiers, hardware serials)</li>
+      <li>No usage behaviour, crash logs, or diagnostic data</li>
+      <li>No disk contents, file names, directory structures, or file metadata</li>
+      <li>No cookies and no tracking pixels</li>
+      <li>No third-party SDKs of any kind (no analytics, no ads, no crash reporting)</li>
+    </ul>
+
+    <h2>How your data is handled</h2>
+    <p>The shape of the app determines the data boundary, so start there:</p>
+    <p>
+      NTFS Pilot has two parts. A <strong>menu bar app</strong> handles the UI and
+      status display; a <strong>file system extension</strong> does the actual disk
+      I/O. They cooperate through the system's file system extension framework, and
+      the app itself is <strong>not in the file read/write path</strong>.
+    </p>
+
+    <h3>What the app reads</h3>
+    <p>Only two things, both used in local memory only:</p>
+    <table>
+      <tr><th>Information</th><th>Purpose</th><th>Destination</th></tr>
+      <tr>
+        <td>Whether the file system extension is enabled</td>
+        <td>Show “enabled / not enabled” in the menu</td>
+        <td>Never leaves the device</td>
+      </tr>
+      <tr>
+        <td>Name, path, and read-only flag of mounted volumes</td>
+        <td>List actionable NTFS volumes in the menu</td>
+        <td>Never leaves the device</td>
+      </tr>
+    </table>
+    <p>
+      The app never reads the contents of any file on those volumes. The folders and
+      files you see in Finder come straight from the file system extension to the
+      system; they do not pass through the app.
+    </p>
+
+    <h3>What the app stores locally</h3>
+    <p>One boolean: whether the welcome guide has been completed. The key is <code>com.ntfspilot.onboarding.completed</code>.</p>
+    <p>
+      Nothing else is persisted — no database, no log files, no cache directory. This
+      value lives in the app's sandbox container and is removed by the system when you
+      delete the app.
+    </p>
+
+    <h2>Network access</h2>
+    <p>
+      This is a verifiable technical fact, not a promise. The app runs sandboxed
+      (<code>com.apple.security.app-sandbox</code>) and does <strong>not</strong>
+      request the network client entitlement
+      (<code>com.apple.security.network.client</code>). Under the macOS sandbox model,
+      a process without that entitlement cannot establish network connections — the
+      relevant system calls are simply denied.
+    </p>
+    <p>
+      So “we don't go online” is not self-restraint; it is architecturally impossible.
+      You can confirm this yourself with Activity Monitor or any network monitor.
+    </p>
+
+    <h2>Third parties</h2>
+    <p>
+      No third-party services are integrated. The file system engine
+      <a href="https://github.com/ntfs-rs/rust-fs-ntfs" rel="noopener">rust-fs-ntfs</a>
+      is local code statically linked into the extension (Apache-2.0 / MIT). It does
+      not network, does not report, and contains no telemetry.
+    </p>
+    <p>Purchases and refunds are handled by Apple's App Store under Apple's own privacy policy.</p>
+
+    <h2>Children</h2>
+    <p>
+      This app is not directed at children and collects no age or personal information
+      — it collects nothing from adults either, so the question does not arise.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      The GDPR, CCPA and similar laws grant you rights to access, correct, delete,
+      restrict, and port personal data. Because this app collects no personal data,
+      those rights have <strong>nothing to apply to</strong> — not because we refuse,
+      but because we hold no data about you.
+    </p>
+    <p>
+      If you want to remove the one boolean the app stored, quit the app and delete
+      <code>~/Library/Containers/com.ntfspilot.app</code> in Finder, or simply delete
+      the app.
+    </p>
+
+    <h2>This website</h2>
+    <p>
+      This page is hosted on GitHub Pages. We put no analytics scripts, font CDNs, or
+      third-party resources on it (the stylesheet is a local file; the page makes no
+      external requests). As the host, however, GitHub may keep access logs under its
+      own policies, which are outside our control.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      If a future version ever needs to collect data, this page will be updated before
+      that version ships and the date at the top will change. An honest corollary: at
+      that point we would have to request the network entitlement, and that is a change
+      users can see directly.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about privacy, or a discrepancy between this page and actual behaviour:
+      email <a href="mailto:1905129651@qq.com">1905129651@qq.com</a>.
+    </p>
+    <p class="muted">
+      If this page and the app's actual behaviour ever disagree, the behaviour wins —
+      and that is our bug. Tell us and we will fix the app, not the document.
+    </p>
+  </section>
+
+  <footer class="site">
+    <p>
+      NTFS Pilot ·
+      <a href="index.html">支持 / Support</a> ·
+      <a href="privacy.html">隐私政策 / Privacy</a>
+    </p>
+    <p class="muted">文件系统引擎基于 <a href="https://github.com/ntfs-rs/rust-fs-ntfs" rel="noopener">rust-fs-ntfs</a>（Apache-2.0 / MIT）。</p>
+  </footer>
+
+</main>
+
+</body>
+</html>
